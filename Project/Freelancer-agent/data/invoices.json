@@ -1,0 +1,68 @@
+[
+    {
+        "client_name": "PeakForm",
+        "project_name": "Instagram Campaign",
+        "hours": "18",
+        "rate": "100",
+        "due_date": "2026-04-20",
+        "payment_details": "UPI: shreya@upi",
+        "invoice_text": "Invoice for Instagram Campaign",
+        "status": "Unpaid",
+        "created_at": "2026-04-15 11:00:00"
+    },
+    {
+        "client_name": "UrbanBrew",
+        "project_name": "Launch Campaign",
+        "hours": "25",
+        "rate": "120",
+        "due_date": "2026-04-10",
+        "payment_details": "Bank Transfer",
+        "invoice_text": "Invoice for Launch Campaign",
+        "status": "Paid",
+        "created_at": "2026-04-05 14:00:00"
+    },
+    {
+        "client_name": "FitNest",
+        "project_name": "Email Marketing Setup",
+        "hours": "10",
+        "rate": "80",
+        "due_date": "2026-04-28",
+        "payment_details": "UPI: fitnest@upi",
+        "invoice_text": "Invoice for Email Marketing Setup",
+        "status": "Unpaid",
+        "created_at": "2026-04-22 09:30:00"
+    },
+    {
+        "client_name": "Acme",
+        "project_name": "Instagram Campaign",
+        "hours": "18",
+        "rate": "100",
+        "due_date": "2026-04-20",
+        "payment_details": "UPI: shreya@upi",
+        "invoice_text": "\n    INVOICE\n\n    Client: Acme\n    Project: Instagram Campaign\n    Hours: 18.0\n    Rate: 100.0\n    Due Date: 2026-04-20\n    Payment Details: UPI: shreya@upi\n\n    Total Amount: 1800.0\n    ",
+        "status": "Unpaid",
+        "created_at": "2026-05-09 14:45:12.048591"
+    },
+    {
+        "client_name": "Acme",
+        "project_name": "Instagram Campaign",
+        "hours": "18",
+        "rate": "100",
+        "due_date": "2026-04-20",
+        "payment_details": "UPI: shreya@upi",
+        "invoice_text": "\n    INVOICE\n\n    Client: Acme\n    Project: Instagram Campaign\n    Hours: 18.0\n    Rate: 100.0\n    Due Date: 2026-04-20\n    Payment Details: UPI: shreya@upi\n\n    Total Amount: 1800.0\n    ",
+        "status": "Unpaid",
+        "created_at": "2026-05-09 14:50:32.620021"
+    },
+    {
+        "client_name": "Acme",
+        "project_name": "Instagram Campaign",
+        "hours": "10",
+        "rate": "100",
+        "due_date": "2026-04-20",
+        "payment_details": "UPI: shreya@upi",
+        "invoice_text": "\n    INVOICE\n\n    Client: Acme\n    Project: Instagram Campaign\n    Hours: 10.0\n    Rate: 100.0\n    Due Date: 2026-04-20\n    Payment Details: UPI: shreya@upi\n\n    Total Amount: 1000.0\n    ",
+        "status": "Unpaid",
+        "created_at": "2026-05-09 16:17:52.156991"
+    }
+]

@@ -1,0 +1,42 @@
+[
+    {
+        "client_name": "PeakForm",
+        "contact_person": "Aman Verma",
+        "email": "aman@peakform.com",
+        "phone": "+91-9876543210",
+        "company_type": "Fitness Brand",
+        "status": "Active"
+    },
+    {
+        "client_name": "UrbanBrew",
+        "contact_person": "Riya Kapoor",
+        "email": "riya@urbanbrew.com",
+        "phone": "+91-9823456781",
+        "company_type": "Coffee Brand",
+        "status": "Active"
+    },
+    {
+        "client_name": "FitNest",
+        "contact_person": "Karan Shah",
+        "email": "karan@fitnest.com",
+        "phone": "+91-9811122233",
+        "company_type": "Health & Wellness",
+        "status": "Pending"
+    },
+    {
+        "client_name": "GlowLeaf",
+        "contact_person": "Sneha Rao",
+        "email": "sneha@glowleaf.com",
+        "phone": "+91-9898989898",
+        "company_type": "Skincare Brand",
+        "status": "Active"
+    },
+    {
+        "client_name": "ByteCraft",
+        "contact_person": "Rohan Mehta",
+        "email": "rohan@bytecraft.com",
+        "phone": "+91-9776655443",
+        "company_type": "Tech Startup",
+        "status": "Inactive"
+    }
+]

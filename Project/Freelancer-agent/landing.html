@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drift — Work without friction</title>
+  <meta name="description" content="Drift spots overdue invoices, sends reminders, and handles the awkward business conversations — automatically. Work without friction." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── Reset ──────────────────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* ── Design tokens — white/blue palette matching the Streamlit dashboard ── */
+    :root {
+      --bg:         #F8FAFC;       /* app background */
+      --bg-white:   #FFFFFF;
+      --bg-subtle:  #EFF6FF;       /* blue-50 */
+      --blue-600:   #2563EB;       /* primary */
+      --blue-700:   #1D4ED8;       /* hover */
+      --blue-800:   #1E40AF;       /* deep */
+      --blue-100:   #DBEAFE;
+      --blue-50:    #EFF6FF;
+      --slate-900:  #0F172A;       /* headings */
+      --slate-700:  #334155;
+      --slate-500:  #64748B;       /* body */
+      --slate-300:  #CBD5E1;
+      --slate-200:  #E2E8F0;       /* border */
+      --slate-100:  #F1F5F9;
+      --font-sans:  'Inter', sans-serif;
+      --font-serif: 'DM Serif Display', serif;
+      --shadow-sm:  0 2px 8px rgba(0,0,0,0.06);
+      --shadow-md:  0 4px 20px rgba(37,99,235,0.12);
+      --shadow-lg:  0 8px 32px rgba(37,99,235,0.18);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--slate-900);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ── Navigation ─────────────────────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--slate-200);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .nav-logo-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--blue-600), var(--blue-700));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(37,99,235,0.25);
+    }
+
+    .nav-logo-mark svg { width: 20px; height: 20px; }
+
+    .nav-logo-text {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--slate-900);
+      letter-spacing: -0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--slate-500);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--blue-600); }
+
+    .nav-cta {
+      background: linear-gradient(135deg, var(--blue-600), var(--blue-700));
+      color: #fff !important;
+      padding: 10px 24px;
+      border-radius: 100px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.25s;
+      box-shadow: 0 4px 12px rgba(37,99,235,0.28);
+      display: inline-block;
+    }
+    .nav-cta:hover {
+      background: linear-gradient(135deg, var(--blue-700), var(--blue-800));
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(37,99,235,0.35);
+    }
+
+    /* ── Hero ───────────────────────────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 24px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Soft blue glow behind hero */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 15%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 800px;
+      height: 500px;
+      background: radial-gradient(ellipse, rgba(37,99,235,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* Decorative circle top-right */
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: -80px;
+      right: -80px;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(37,99,235,0.06), rgba(30,64,175,0.04));
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--blue-600);
+      margin-bottom: 28px;
+      background: var(--blue-50);
+      padding: 6px 16px;
+      border-radius: 100px;
+      border: 1px solid var(--blue-100);
+    }
+
+    .hero-eyebrow-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--blue-600);
+      display: inline-block;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(72px, 12vw, 140px);
+      font-weight: 400;
+      line-height: 0.92;
+      letter-spacing: -4px;
+      color: var(--slate-900);
+      margin-bottom: 24px;
+      position: relative;
+      z-index: 1;
+      cursor: default;
+      display: inline-block;
+      transition: all 0.35s ease;
+    }
+
+    .hero-title:hover {
+      background: linear-gradient(135deg, var(--blue-600) 0%, var(--blue-800) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-title-dot {
+      color: var(--blue-600);
+      -webkit-text-fill-color: var(--blue-600);
+    }
+
+    .hero-tagline {
+      font-size: clamp(20px, 2.5vw, 28px);
+      color: var(--slate-500);
+      font-weight: 300;
+      letter-spacing: -0.3px;
+      margin-bottom: 14px;
+    }
+
+    .hero-hint {
+      font-size: 13px;
+      color: var(--slate-300);
+      font-style: italic;
+      margin-bottom: 52px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--blue-600), var(--blue-700));
+      color: #fff;
+      padding: 16px 36px;
+      border-radius: 100px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      letter-spacing: -0.2px;
+      transition: all 0.25s;
+      box-shadow: 0 4px 16px rgba(37,99,235,0.3);
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, var(--blue-700), var(--blue-800));
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(37,99,235,0.38);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--blue-600);
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: gap 0.2s, opacity 0.2s;
+      border: 1.5px solid var(--blue-100);
+      padding: 15px 28px;
+      border-radius: 100px;
+      background: var(--bg-white);
+    }
+    .btn-ghost:hover {
+      gap: 10px;
+      border-color: var(--blue-600);
+      background: var(--blue-50);
+    }
+
+    /* ── Ticker ─────────────────────────────────────────────────────────────── */
+    .ticker-wrap {
+      margin-top: 80px;
+      width: 100%;
+      overflow: hidden;
+      border-top: 1px solid var(--slate-200);
+      border-bottom: 1px solid var(--slate-200);
+      padding: 18px 0;
+      background: var(--bg-white);
+    }
+
+    .ticker-track {
+      display: flex;
+      gap: 80px;
+      animation: ticker 32s linear infinite;
+      width: max-content;
+    }
+
+    .ticker-item {
+      font-size: 13px;
+      color: var(--slate-300);
+      white-space: nowrap;
+      font-weight: 500;
+    }
+
+    .ticker-item strong {
+      color: var(--slate-500);
+      font-weight: 600;
+    }
+
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ── Features ───────────────────────────────────────────────────────────── */
+    .features {
+      padding: 120px 48px 100px;
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--blue-600);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-family: var(--font-serif);
+      font-size: clamp(28px, 3vw, 40px);
+      font-weight: 400;
+      color: var(--slate-900);
+      margin-bottom: 60px;
+      letter-spacing: -0.5px;
+    }
+
+    .features-card {
+      background: var(--bg-white);
+      border: 1px solid var(--slate-200);
+      border-radius: 24px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .feature-col {
+      padding: 48px 40px 52px;
+      position: relative;
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+
+    .feature-col:hover {
+      background: var(--blue-50);
+    }
+
+    .feature-col + .feature-col {
+      border-left: 1px solid var(--slate-200);
+    }
+
+    .feature-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--blue-600);
+      letter-spacing: 1.5px;
+      margin-bottom: 28px;
+      display: block;
+      text-transform: uppercase;
+    }
+
+    .feature-title {
+      font-family: var(--font-serif);
+      font-size: clamp(26px, 2.2vw, 34px);
+      font-weight: 400;
+      line-height: 1.1;
+      color: var(--slate-900);
+      margin-bottom: 20px;
+      letter-spacing: -0.4px;
+    }
+
+    .feature-body {
+      font-size: 14px;
+      line-height: 1.85;
+      color: var(--slate-500);
+    }
+
+    .feature-body em {
+      color: var(--blue-600);
+      font-style: italic;
+      font-weight: 600;
+    }
+
+    /* ── CTA Section ────────────────────────────────────────────────────────── */
+    .cta-section {
+      text-align: center;
+      padding: 80px 24px 120px;
+      position: relative;
+    }
+
+    .cta-inner {
+      background: linear-gradient(135deg, var(--blue-600) 0%, var(--blue-700) 60%, var(--blue-800) 100%);
+      border-radius: 28px;
+      padding: 72px 48px;
+      max-width: 760px;
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 8px 40px rgba(37,99,235,0.28);
+    }
+
+    /* Decorative circles inside CTA */
+    .cta-inner::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 240px; height: 240px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.06);
+      pointer-events: none;
+    }
+    .cta-inner::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: 20%;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.04);
+      pointer-events: none;
+    }
+
+    .cta-text {
+      font-family: var(--font-serif);
+      font-size: clamp(32px, 4.5vw, 52px);
+      font-weight: 400;
+      color: #fff;
+      margin-bottom: 14px;
+      letter-spacing: -1px;
+      line-height: 1.05;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-sub {
+      font-size: 16px;
+      color: rgba(255,255,255,0.75);
+      margin-bottom: 40px;
+      position: relative;
+      z-index: 1;
+      font-weight: 400;
+    }
+
+    .btn-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      color: var(--blue-700);
+      padding: 16px 36px;
+      border-radius: 100px;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+    }
+    .btn-cta:hover {
+      background: var(--blue-50);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+    }
+
+    /* ── Footer ─────────────────────────────────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--slate-200);
+      padding: 28px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-white);
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .footer-logo-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--blue-600), var(--blue-700));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .footer-logo-mark svg { width: 15px; height: 15px; }
+
+    .footer-logo-text {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--slate-900);
+    }
+
+    .footer-copy {
+      font-size: 13px;
+      color: var(--slate-300);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 28px;
+    }
+
+    .footer-links a {
+      font-size: 13px;
+      color: var(--slate-500);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--blue-600); }
+
+    /* ── Scroll reveal ──────────────────────────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── Responsive ─────────────────────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .features { padding: 80px 20px 60px; }
+      .features-card { grid-template-columns: 1fr; }
+      .feature-col + .feature-col { border-left: none; border-top: 1px solid var(--slate-200); }
+      .cta-inner { padding: 48px 24px; }
+      footer { flex-direction: column; gap: 16px; text-align: center; padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Navigation ──────────────────────────────────────────────────────────── -->
+  <nav>
+    <a href="#" class="nav-logo">
+      <div class="nav-logo-mark">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12" stroke="white" stroke-width="2" stroke-linecap="round"/>
+          <path d="M8 12C8 9.79086 9.79086 8 12 8C14.2091 8 16 9.79086 16 12" stroke="white" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="12" cy="15" r="2" fill="white"/>
+        </svg>
+      </div>
+      <span class="nav-logo-text">drift</span>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#features">How it works</a></li>
+      <li><a href="#features">Flow</a></li>
+      <li><a href="#">Pricing</a></li>
+    </ul>
+
+    <a href="http://localhost:8504" class="nav-cta" id="nav-start-btn">Get started free</a>
+  </nav>
+
+  <!-- ── Hero ───────────────────────────────────────────────────────────────── -->
+  <section class="hero">
+    <p class="hero-eyebrow">
+      <span class="hero-eyebrow-dot"></span>
+      Drift · With Flow
+      <span class="hero-eyebrow-dot"></span>
+    </p>
+
+    <h1 class="hero-title" id="drift-title">
+      drift<span class="hero-title-dot">.</span>
+    </h1>
+
+    <p class="hero-tagline">Work without friction.</p>
+    <p class="hero-hint">(hover the name. go on.)</p>
+
+    <div class="hero-actions">
+      <a href="http://localhost:8504" class="btn-primary" id="hero-start-btn">
+        Start free — no card needed
+      </a>
+      <a href="#features" class="btn-ghost">
+        See how it works &nbsp;›
+      </a>
+    </div>
+
+    <!-- Ticker -->
+    <div class="ticker-wrap">
+      <div class="ticker-track">
+        <span class="ticker-item">the meeting ended</span>
+        <span class="ticker-item">Invoice sent <strong>before you remembered</strong></span>
+        <span class="ticker-item">Reminder fired <strong>while you slept</strong></span>
+        <span class="ticker-item">the meeting ended</span>
+        <span class="ticker-item">Payment chased <strong>politely, automatically</strong></span>
+        <span class="ticker-item">Acme Corp paid <strong>on time, this time</strong></span>
+        <span class="ticker-item">the meeting ended</span>
+        <span class="ticker-item">Invoice sent <strong>before you remembered</strong></span>
+        <span class="ticker-item">Reminder fired <strong>while you slept</strong></span>
+        <span class="ticker-item">the meeting ended</span>
+        <span class="ticker-item">Payment chased <strong>politely, automatically</strong></span>
+        <span class="ticker-item">Acme Corp paid <strong>on time, this time</strong></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Features ────────────────────────────────────────────────────────────── -->
+  <section class="features" id="features">
+    <p class="section-label reveal">The thing nobody else does</p>
+    <h2 class="section-title reveal">Built for how you actually work.</h2>
+
+    <div class="features-card reveal">
+      <div class="feature-col">
+        <span class="feature-num">01</span>
+        <h3 class="feature-title">It acts.<br>Not just answers.</h3>
+        <p class="feature-body">
+          Flow doesn't wait to be asked. It spots an overdue invoice,
+          <em>sends the reminder, and tells you it's done.</em>
+          You just say yes or no.
+        </p>
+      </div>
+
+      <div class="feature-col">
+        <span class="feature-num">02</span>
+        <h3 class="feature-title">Your whole<br>business, spoken.</h3>
+        <p class="feature-body">
+          "What did Acme pay last quarter?" Answered instantly.
+          <em>No dashboards. No filters. Just ask.</em>
+          Like texting someone who knows everything.
+        </p>
+      </div>
+
+      <div class="feature-col">
+        <span class="feature-num">03</span>
+        <h3 class="feature-title">The awkward<br>bit, handled.</h3>
+        <p class="feature-body">
+          Chasing payment is uncomfortable. Flow does it for you —
+          <em>politely, persistently, automatically.</em>
+          You stay the good guy.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA ─────────────────────────────────────────────────────────────────── -->
+  <section class="cta-section">
+    <div class="cta-inner reveal">
+      <h2 class="cta-text">Ready to drift?</h2>
+      <p class="cta-sub">No setup. No credit card. Just less admin.</p>
+      <a href="http://localhost:8504" class="btn-cta" id="cta-start-btn">
+        Start free — no card needed
+      </a>
+    </div>
+  </section>
+
+  <!-- ── Footer ──────────────────────────────────────────────────────────────── -->
+  <footer>
+    <a href="#" class="footer-logo">
+      <div class="footer-logo-mark">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12" stroke="white" stroke-width="2" stroke-linecap="round"/>
+          <path d="M8 12C8 9.79086 9.79086 8 12 8C14.2091 8 16 9.79086 16 12" stroke="white" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="12" cy="15" r="2" fill="white"/>
+        </svg>
+      </div>
+      <span class="footer-logo-text">drift</span>
+    </a>
+    <p class="footer-copy">© 2026 Drift. Work without friction.</p>
+    <div class="footer-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Contact</a>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) e.target.classList.add('visible');
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach((el, i) => {
+      el.style.transitionDelay = `${i * 60}ms`;
+      observer.observe(el);
+    });
+
+    // Nav shadow on scroll
+    const nav = document.querySelector('nav');
+    window.addEventListener('scroll', () => {
+      nav.style.boxShadow = window.scrollY > 20
+        ? '0 4px 24px rgba(37,99,235,0.10)'
+        : '0 2px 8px rgba(0,0,0,0.06)';
+    });
+  </script>
+</body>
+</html>
